@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satvik Classes | ASW CBSE BOARD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-bg: #0e131b; 
+            --accent-yellow: #fefcd0; 
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-bg);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Motion Background */
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(14,19,27,0.9) 0%, rgba(14,19,27,0.6) 100%),
+                        url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=2070');
+            background-size: cover;
+            z-index: -1;
+            animation: pulseBg 15s ease-in-out infinite;
+        }
+
+        @keyframes pulseBg {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 5%;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: var(--accent-yellow);
+            text-decoration: none;
+        }
+
+        .social-icons a {
+            color: #fff;
+            margin-left: 20px;
+            font-size: 1.4rem;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-yellow);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            font-family: 'Syncopate', sans-serif;
+            margin: 0;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: var(--accent-yellow);
+            margin-top: 20px;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 10%;
+            background: rgba(255,255,255,0.02);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        /* Batches Grid */
+        .container {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--accent-yellow);
+            padding-left: 15px;
+            letter-spacing: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Cinematic Batch Card */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            position: relative;
+            transition: 0.4s all ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent-yellow);
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card h2 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .free-badge {
+            display: inline-block;
+            background: #25a55a; /* Green for Free */
+            color: #fff;
+            padding: 4px 12px;
+            font-weight: 800;
+            margin: 20px 0;
+            font-size: 0.8rem;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+
+        .btn-download {
+            display: block;
+            width: fit-content;
+            padding: 12px 30px;
+            border: 1px solid var(--accent-yellow);
+            color: var(--accent-yellow);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn-download:hover {
+            background: var(--accent-yellow);
+            color: #000;
+        }
+
+        /* Teachers Section */
+        .teachers {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .teacher-box {
+            text-align: center;
+            width: 250px;
+        }
+
+        .teacher-box img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            filter: grayscale(100%);
+            border: 2px solid var(--border-color);
+            transition: 0.4s;
+            object-fit: cover;
+        }
+
+        .teacher-box:hover img {
+            filter: grayscale(0%);
+            border-color: var(--accent-yellow);
+        }
+
+        .teacher-box h4 {
+            margin: 15px 0 5px 0;
+            color: var(--accent-yellow);
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 5%;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #666;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover { color: #fff; }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <header>
+        <a href="#" class="logo">SATVIK CLASSES</a>
+        <div class="social-icons">
+            <a href="https://youtube.com/@ASWCBSEBOARD9TH10TH" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="YOUR_INSTAGRAM_LINK_HERE" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <p>SATVIK CLASSES PRESENTS</p>
+        <h1>QUALITY<br>EDUCATION</h1>
+        <a href="#batches" class="btn-download" style="margin-top: 40px;">Explore Batches</a>
+    </div>
+
+    <section class="about-section">
+        <div class="section-title" style="border: none; padding: 0; margin-bottom: 20px;">ABOUT THE CHANNEL</div>
+        <div class="about-content">
+            Satvik Classes ek trusted educational platform hai, jo specially **Class 9th, 10th, 11th aur 12th (English Medium)** ke bacchon ke liye banaya gaya hai. Hamara mission har student ko boards mein topper banana hai. Hum quality content aur handwritten notes provide karte hain bina kisi cost ke.
+        </div>
+    </section>
+
+    <div class="container" id="batches">
+        <div class="section-title">FREE STUDY MATERIAL 2026-27</div>
+        <div class="grid">
+            <div class="card">
+                <h2>TIGER<br>BATCH</h2>
+                <p>CBSE Class 10th - Science & Maths</p>
+                <div class="free-badge">100% Free</div>
+                <a href="YOUR_TELEGRAM_OR_DRIVE_LINK" class="btn-download">Download Notes</a>
+            </div>
+
+            <div class="card">
+                <h2>TALWAR<br>BATCH</h2>
+                <p>UP Board Class 10th Specialist</p>
+                <div class="free-badge">100% Free</div>
+                <a href="YOUR_TELEGRAM_OR_DRIVE_LINK" class="btn-download">Download PYQs</a>
+            </div>
+
+            <div class="card">
+                <h2>MAFIYA<br>BATCH</h2>
+                <p>Class 12th Hindi & Grammar</p>
+                <div class="free-badge">100% Free</div>
+                <a href="YOUR_TELEGRAM_OR_DRIVE_LINK" class="btn-download">Download PDF</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section-title">MEET YOUR MENTORS</div>
+        <div class="teachers">
+            <div class="teacher-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Teacher">
+                <h4>Ghanshyam Sir</h4>
+                <p>Science Expert</p>
+            </div>
+            <div class="teacher-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Teacher">
+                <h4>Ram-Kinkar Bhaiya</h4>
+                <p>Maths Lead (Class 10th)</p>
+            </div>
+            <div class="teacher-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Teacher">
+                <h4>Manish Sir</h4>
+                <p>Hindi & English Guru</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="https://youtube.com/@ASWCBSEBOARD9TH10TH">YouTube</a>
+            <a href="#">Instagram</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <div style="font-size: 0.7rem; opacity: 0.4; letter-spacing: 2px;">
+            © 2026 SATVIK CLASSES | POWERED BY ASW CBSE BOARD
+        </div>
+    </footer>
+
+</body>
+</html>
